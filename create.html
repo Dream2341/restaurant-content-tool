@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>创建内容 — 商家自媒体运营管家</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-wrapper">
+
+  <!-- 顶部 Header -->
+  <header class="page-header">
+    <div class="header-back" onclick="window.location.href='index.html'">‹</div>
+    <div class="header-title">创建内容</div>
+    <div class="header-right"></div>
+  </header>
+
+  <!-- 主内容 -->
+  <main class="main-content" id="formPage">
+
+    <!-- ① 基础信息 -->
+    <div class="form-section fade-in-up">
+      <div class="section-header">
+        <span class="section-title">门店信息</span>
+        <span class="section-badge">必填</span>
+      </div>
+      <div class="section-body">
+        <div class="field-group">
+          <div class="field-label">
+            <span class="required-dot"></span>
+            门店名称
+          </div>
+          <input
+            type="text"
+            class="field-input"
+            id="storeName"
+            placeholder="例：老王家川菜馆"
+            maxlength="30"
+          >
+        </div>
+        <div class="field-group">
+          <div class="field-label">
+            <span class="required-dot"></span>
+            所在城市
+          </div>
+          <input
+            type="text"
+            class="field-input"
+            id="city"
+            placeholder="例：成都、广州、北京"
+            maxlength="20"
+          >
+        </div>
+        <div class="field-group">
+          <div class="field-label">主推菜品 / 套餐 / 活动</div>
+          <input
+            type="text"
+            class="field-input"
+            id="featured"
+            placeholder="例：招牌锅巴肉片、双人套餐 68 元"
+            maxlength="50"
+          >
+        </div>
+        <div class="field-group">
+          <div class="field-label">补充说明</div>
+          <textarea
+            class="field-textarea"
+            id="extraInfo"
+            placeholder="例：最近搞活动，满 100 减 20；环境温馨适合聚餐；停车方便…"
+            maxlength="200"
+            rows="3"
+          ></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- ② 图片上传 -->
+    <div class="form-section fade-in-up">
+      <div class="section-header">
+        <span class="section-title">上传图片</span>
+        <span class="section-badge">可跳过</span>
+      </div>
+      <div class="section-body">
+        <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+          <span class="upload-icon">📷</span>
+          <span class="upload-text-main">点击上传菜品或门店图片</span>
+          <span class="upload-text-sub">支持 JPG / PNG，最多 9 张 · 有图效果更好</span>
+        </div>
+        <input type="file" id="fileInput" class="upload-input" accept="image/*" multiple>
+        <div class="image-preview-grid" id="previewGrid"></div>
+        <div class="upload-count" id="uploadCount" style="display:none">已选 <span id="imgCountNum">0</span> 张</div>
+      </div>
+    </div>
+
+    <!-- ③ 方言版 -->
+    <div class="form-section fade-in-up">
+      <div class="section-header">
+        <span class="section-title">方言版</span>
+        <span class="section-badge">可选</span>
+      </div>
+      <div class="section-body">
+        <div class="dialect-row">
+          <div class="dialect-label-group">
+            <div class="dialect-label-main">开启方言风格</div>
+            <div class="dialect-label-sub">让文案更接地气，本地用户更有共鸣</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="dialectToggle">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="dialect-select-wrap" id="dialectSelectWrap">
+          <div class="field-label" style="margin-bottom:8px">选择方言</div>
+          <select class="field-select" id="dialectSelect">
+            <option value="">请选择方言</option>
+            <option value="cantonese">粤语（广东 / 香港）</option>
+            <option value="sichuan">川渝话（四川 / 重庆）</option>
+            <option value="minnan">闽南语（福建 / 台湾）</option>
+            <option value="northeast">东北话（东北三省）</option>
+            <option value="hunan">湖南话（湖南）</option>
+            <option value="shanghainese">上海话（上海）</option>
+            <option value="shaanxi">陕西话（陕西）</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- ④ 平台与分类（同一区域） -->
+    <div class="form-section fade-in-up">
+      <div class="section-header">
+        <span class="section-title">平台与内容分类</span>
+        <span class="section-badge">必选</span>
+      </div>
+      <div class="section-body">
+
+        <!-- 平台选择 -->
+        <div class="field-label" style="margin-bottom:10px">
+          <span class="required-dot"></span>
+          发布平台
+        </div>
+        <div class="platform-tabs" id="platformTabs">
+          <button class="platform-tab" data-platform="xiaohongshu">
+            <span class="tab-icon">📕</span> 小红书
+          </button>
+          <button class="platform-tab" data-platform="douyin">
+            <span class="tab-icon">🎵</span> 抖音
+          </button>
+          <button class="platform-tab" data-platform="shipinhao">
+            <span class="tab-icon">📹</span> 视频号
+          </button>
+        </div>
+
+        <div class="category-divider"></div>
+
+        <!-- 分类选择 -->
+        <div class="field-label" style="margin-bottom:10px">
+          <span class="required-dot"></span>
+          内容分类
+        </div>
+
+        <!-- 常规类 -->
+        <div class="category-group">
+          <div class="category-group-title">常规类</div>
+          <div class="chips-wrap" id="regularChips">
+            <span class="chip" data-cat="套餐推荐">套餐推荐</span>
+            <span class="chip" data-cat="菜品推荐">菜品推荐</span>
+            <span class="chip" data-cat="门店环境">门店环境</span>
+            <span class="chip" data-cat="探店推荐">探店推荐</span>
+            <span class="chip" data-cat="节日活动">节日活动</span>
+            <span class="chip" data-cat="日常营业">日常营业</span>
+          </div>
+        </div>
+
+        <!-- 流量类 -->
+        <div class="category-group">
+          <div class="category-group-title">流量类</div>
+          <div class="chips-wrap" id="trafficChips">
+            <span class="chip" data-cat="本地推荐">本地推荐</span>
+            <span class="chip" data-cat="反差型">反差型</span>
+            <span class="chip" data-cat="场景型">场景型</span>
+            <span class="chip" data-cat="情绪型">情绪型</span>
+            <span class="chip" data-cat="城市名片">城市名片</span>
+            <span class="chip" data-cat="话题型">话题型</span>
+            <span class="chip" data-cat="隐藏吃法">隐藏吃法</span>
+            <span class="chip" data-cat="老板视角">老板视角</span>
+            <span class="chip" data-cat="顾客口吻">顾客口吻</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ⑤ 生成按钮 -->
+    <div class="generate-bar fade-in-up">
+      <button class="btn-generate" id="generateBtn" disabled>
+        <span>✨</span> 生成文案
+      </button>
+      <div class="generate-hint" id="generateHint">请先填写门店名称、城市，并选择平台和分类</div>
+    </div>
+
+    <div class="spacer-12"></div>
+
+  </main>
+
+  <!-- 底部导航 -->
+  <nav class="bottom-nav">
+    <div class="nav-item" data-page="home">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">首页</span>
+    </div>
+    <div class="nav-item active" data-page="create">
+      <span class="nav-icon">✏️</span>
+      <span class="nav-label">创作</span>
+    </div>
+    <div class="nav-item" data-page="account">
+      <span class="nav-icon">👤</span>
+      <span class="nav-label">我的</span>
+    </div>
+  </nav>
+
+  <!-- Loading 遮罩 -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-spinner"></div>
+    <div class="loading-text-main">AI 正在生成文案…</div>
+    <div class="loading-text-sub" id="loadingHint">正在分析门店信息…</div>
+    <div class="loading-tip">通常需要 10–25 秒，生成完整内容中</div>
+  </div>
+
+</div>
+<script src="js/app.js"></script>
+<script src="js/create.js"></script>
+</body>
+</html>
